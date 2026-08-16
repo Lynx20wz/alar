@@ -1,6 +1,7 @@
 from abc import ABC
 from typing import Any, Generic, TypeVar
 
+from loguru import logger
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from db import Base
@@ -39,14 +40,20 @@ class BaseService(ABC, Generic[RepositoryType, ModelType]):
         return await self.repository.get_all(offset)
 
     async def update(self, obj_id: int, **fields: Any) -> None:
+        logger.debug(f"Updating object ID={obj_id} with fields={list(fields.keys())}")
         obj = await self.get(obj_id)
 
         if not obj:
+            logger.warning(f"Cannot update - object not found: ID={obj_id}")
             raise NotFoundError
         if not fields:
+            logger.warning("Update failed - no fields provided")
             raise ValueError('No fields to update')
 
-        return await self.repository.update(obj, **fields)
+        await self.repository.update(obj, **fields)
+        logger.success(f"Object updated successfully: ID={obj_id}")
 
     async def delete(self, obj: ModelType) -> None:
-        return await self.repository.delete(obj)
+        logger.info(f"Deleting object: ID={obj.id}, type={type(obj).__name__}")
+        await self.repository.delete(obj)
+        logger.success(f"Object deleted successfully: ID={obj.id}")

@@ -1,32 +1,37 @@
+```python
+# Python
+__pycache__/
 *.pyc
-*.py~
-*.db*
-*/.env
-*/.venv
-*/__pycache__
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+.env
+.env.local
+.env.*
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
-node_modules
+# Logs
+*.log
 
-
-.idea/
-.vscode/
-
-# Output
-.output
-.vercel
-.netlify
-.wrangler
-*/.svelte-kit
-/build
-/back/.ruff_cache
-/back/.coverage
-/back/.pytest_cache
-
-
-# OS
+# OS generated files
 .DS_Store
 Thumbs.db
 
-# Vite
-vite.config.js.timestamp-*
-vite.config.ts.timestamp-*
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Build artifacts
+dist/
+build/
+target/
+```
